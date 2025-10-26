@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naomi Soni — Web Developer & Programmer</title>
+  <style>
+    :root{
+      --blue-1: #0b67ff;
+      --blue-2: #0a4fd8;
+      --bg: linear-gradient(135deg, #082f73 0%, #0b67ff 70%);
+      --card-bg: rgba(255,255,255,0.96);
+      --text: #000000;
+      --heading: #00ff73;  /* green */
+      --accent: #ffd400;   /* yellow */
+      --radius: 12px;
+      font-family: Poppins, Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;scroll-behavior:smooth}
+    body{
+      background: var(--bg);
+      color: var(--text);
+      padding: 30px 16px;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav a:hover {
+      background: linear-gradient(90deg,var(--accent),var(--heading));
+      color: black;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:24px;
+    }
+
+    .sidebar{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .avatar{
+      width:84px;height:84px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--heading));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:26px;color:black;margin-bottom:12px;
+      box-shadow:0 0 12px rgba(0,0,0,0.3);
+    }
+
+    h1{margin:0;font-size:20px;color:var(--heading);text-shadow:0 0 10px rgba(0,255,115,0.5);}
+    .sub{color:#333;font-size:13px;margin-bottom:10px}
+
+    .pill{background:transparent;padding:8px 10px;border-radius:10px;
+      font-size:13px;color:#000;border:1px solid rgba(0,0,0,0.1);margin-bottom:6px}
+
+    .section-title{font-weight:800;margin:16px 0 10px;color:var(--accent)}
+    .skill{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .skill .bar{height:10px;background:rgba(0,0,0,0.06);border-radius:8px;flex:1;margin-left:12px;overflow:hidden}
+    .skill .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--heading),var(--accent));border-radius:8px}
+
+    .main{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: 0 10px 34px rgba(0,0,0,0.3);
+      animation: fadeInUp 1.3s ease forwards;
+    }
+
+    .big-title{font-size:26px;margin:0;color:var(--accent)}
+    .lead{color:#000;margin-top:8px;line-height:1.6}
+
+    .card{
+      background:#fff;padding:16px;border-radius:10px;margin-bottom:18px;
+      border:1px solid rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      opacity:0;transform:translateY(20px);
+    }
+    .card.visible{
+      opacity:1;
+      transform:translateY(0);
+      transition:all .8s ease;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .card h3{margin:0 0 8px;color:var(--heading)}
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:14px;
+    }
+
+    .project{
+      background:white;
+      border-radius:10px;
+      padding:14px;
+      border:1px solid rgba(0,0,0,0.1);
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      transition: transform .2s;
+    }
+    .project:hover{
+      transform:translateY(-4px);
+      box-shadow:0 6px 20px rgba(0,255,115,0.3);
+      border-color: var(--heading);
+    }
+    .project h4{margin:6px 0;color:var(--accent)}
+
+    form.contact{
+      background:#ffffff;
+      padding:16px;
+      border-radius:12px;
+      box-shadow:0 4px 18px rgba(0,0,0,0.1);
+      margin-top:18px;
+    }
+    form.contact input, form.contact textarea{
+      width:100%;
+      padding:10px;
+      margin-bottom:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:14px;
+    }
+    form.contact button{
+      background:linear-gradient(90deg,var(--accent),var(--heading));
+      color:#000;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      transition: all .3s ease;
+    }
+    form.contact button:hover{
+      box-shadow:0 0 10px var(--accent);
+      transform:scale(1.05);
+    }
+    .success{
+      color:var(--heading);
+      font-weight:600;
+      display:none;
+      margin-top:8px;
+    }
+
+    footer{text-align:center;margin-top:20px;color:#000;font-size:13px}
+
+    /* Animations */
+    @keyframes fadeIn {
+      from{opacity:0;transform:translateY(-20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from{opacity:0;transform:translateY(40px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      nav{flex-wrap:wrap;gap:10px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container" id="home">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar">
+  <img src=naomi.jpg.jpg alt="NS"width="60" height="70">
+</div>
+
+        <div>
+          <h1>Naomi Soni</h1>
+          <div class="sub">Web Developer · C & Python Programmer</div>
+        </div>
+      </div>
+
+      <div class="pill">📍 Nakuru, Kenya</div>
+      <div class="pill">✉️ naomi.soni.com</div>
+
+      <div style="margin-top:14px">
+        <div class="section-title">Skills</div>
+        <div class="skill"><strong>HTML</strong><div class="bar"><i style="width:95%"></i></div></div>
+        <div class="skill"><strong>CSS</strong><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><strong>JavaScript</strong><div class="bar"><i style="width:88%"></i></div></div>
+        <div class="skill"><strong>Python</strong><div class="bar"><i style="width:78%"></i></div></div>
+        <div class="skill"><strong>C</strong><div class="bar"><i style="width:70%"></i></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h2 class="big-title">Hi, I'm Naomi — I build and code things for the web.</h2>
+      <p class="lead">I design and develop modern, responsive websites using 
+        <span style="color:var(--accent)">HTML</span>, 
+        <span style="color:var(--heading)">CSS</span>, and 
+        <span style="color:black">JavaScript</span>.  
+        I also create automation tools and smart logic in 
+        <span style="color:var(--heading)">Python</span> and 
+        <span style="color:var(--accent)">C</span>.
+      </p>
+
+      <!-- About Me -->
+      <div class="card" id="about">
+        <h3>About Me</h3>
+        <p>I'm a passionate developer who loves turning ideas into real digital experiences. I enjoy writing clean, efficient code and continuously learning new technologies. My goal is to create websites that are not only functional but also visually engaging and user-friendly.</p>
+      </div>
+
+      <!-- Services -->
+      <div class="card" id="services">
+        <h3>What I Do</h3>
+        <ul style="margin:0;padding-left:18px;line-height:1.6">
+          <li>💻 Website design & front-end development</li>
+          <li>⚙️ Custom JavaScript & Python solutions</li>
+          <li>📱 Responsive layouts for mobile & desktop</li>
+          <li>🌐 Portfolio and business site creation</li>
+        </ul>
+      </div>
+
+      <!-- Projects -->
+      <div class="card" id="projects">
+        <h3>Projects</h3>
+        <div class="projects">
+          <div class="project">
+            <h4>🌟 Portfolio Website</h4>
+            <p>A responsive personal portfolio built with HTML, CSS, and JavaScript showcasing my projects and skills.</p>
+          </div>
+          <div class="project">
+            <h4>🛒 Mini E-Commerce</h4>
+            <p>A small online store interface with dynamic product listings and JavaScript cart functionality.</p>
+          </div>
+          <div class="project">
+            <h4>🤖 Python Automation Bot</h4>
+            <p>Automated file sorting and report generation using Python scripts to save time and effort.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="card" id="contact">
+        <h3>Contact Me</h3>
+        <p>If you’d like to work with me or just say hi, send me a message below — I’ll respond quickly!</p>
+
+       <form id="contactForm" action="https://formspree.io/f/mjkawlvg" method="POST" style="
+  max-width: 500px;
+  margin: 20px auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+">
+  <label style="display:block; margin-bottom:15px;">
+    <span style="font-weight:bold;">Your Name:</span><br>
+    <input type="text" name="name" placeholder="Enter your name" required style="
+      width:100%;
+      padding:15px;
+      font-size:16px;
+      border:2px solid #ccc;
+      border-radius:8px;
+      margin-top:5px;
+      box-sizing:border-box;
+    ">
+  </label>
+
+  <label style="display:block; margin-bottom:15px;">
+    <span style="font-weight:bold;">Your Email:</span><br>
+    <input type="email" name="_replyto" placeholder="Enter your email" required style="
+      width:100%;
+      padding:15px;
+      font-size:16px;
+      border:2px solid #ccc;
+      border-radius:8px;
+      margin-top:5px;
+      box-sizing:border-box;
+    ">
+  </label>
+
+  <label style="display:block; margin-bottom:15px;">
+    <span style="font-weight:bold;">Your Message:</span><br>
+    <textarea name="message" rows="5" placeholder="Write your message here..." required style="
+      width:100%;
+      padding:15px;
+      font-size:16px;
+      border:2px solid #ccc;
+      border-radius:8px;
+      margin-top:5px;
+      box-sizing:border-box;
+      resize: vertical;
+    "></textarea>
+  </label>
+
+  <button type="submit" style="
+    width:100%;
+    padding:15px;
+    background:#007BFF;
+    color:white;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:background 0.3s;
+  ">Send Message</button>
+
+  <div id="successMsg" style="
+    display:none;
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+    text-align:center;
+  ">✅ Message sent successfully!</div>
+</form>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('successMsg').style.display = 'block';
+  this.reset();
+});
+</script>
+
+      </div>
+
+      <footer>© 2025 Naomi Soni — Portfolio Website</footer>
+    </main>
+  </div>
+
+  <script>
+    // Contact form success message
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+    });
+
+    // Scroll reveal animation for cards
+    const cards = document.querySelectorAll('.card');
+    window.addEventListener('scroll', () => {
+      const trigger = window.innerHeight * 0.85;
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < trigger) card.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
